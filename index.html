@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GODZILLA ARCHIVE: The Ultimate Nissan GT-R Encyclopedia</title>
+    <style>
+        /* --- PREMIUM CYBERPUNK CARBON THEME --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-main: #05070a;
+            --bg-card: #0c0f17;
+            --bg-card-hover: #131824;
+            --gtr-red: #e51221;
+            --gtr-gold: #d4af37;
+            --text-primary: #ffffff;
+            --text-secondary: #8e9bb0;
+            --border-color: #1b2336;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* Webkit Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg-main); }
+        ::-webkit-scrollbar-thumb { background: var(--gtr-red); border-radius: 5px; }
+
+        /* --- STICKY HEADER --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(5, 7, 10, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: var(--text-primary);
+        }
+
+        .logo span { color: var(--gtr-red); }
+
+        nav { display: flex; gap: 25px; }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color: var(--gtr-red); }
+
+        /* --- HERO BANNER WITH DYNAMIC VIDEO BACKGROUND --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        /* Video Dark Overlay */
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(5, 7, 10, 0.4), #05070a);
+            z-index: 2;
+        }
+
+        .hero-content-box {
+            position: relative;
+            z-index: 5;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 6rem;
+            font-weight: 900;
+            letter-spacing: 10px;
+            line-height: 1;
+            margin-bottom: 15px;
+            text-shadow: 0 0 30px rgba(229, 18, 33, 0.4);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 30px;
+        }
+
+        .btn-core {
+            background: transparent;
+            border: 2px solid var(--gtr-red);
+            color: #fff;
+            padding: 12px 30px;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-core:hover {
+            background: var(--gtr-red);
+            box-shadow: 0 0 20px rgba(229, 18, 33, 0.6);
+        }
+
+        /* --- MAIN WRAPPER --- */
+        .section-padding { padding: 100px 0; }
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 25px; }
+
+        .section-header {
+            margin-bottom: 60px;
+            border-left: 5px solid var(--gtr-red);
+            padding-left: 20px;
+        }
+
+        .section-header h2 { font-size: 36px; text-transform: uppercase; letter-spacing: 2px; }
+        .section-header p { color: var(--text-secondary); font-size: 16px; margin-top: 5px; }
+
+        /* --- GENERATIONS GRID --- */
+        .gen-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .gen-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            height: 100%;
+        }
+
+        .gen-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gtr-red);
+            box-shadow: 0 10px 30px rgba(229, 18, 33, 0.1);
+        }
+
+        .gen-img-box { width: 100%; height: 220px; overflow: hidden; position: relative; }
+        .gen-img-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .gen-card:hover .gen-img-box img { transform: scale(1.08); }
+
+        .gen-badge {
+            position: absolute;
+            top: 15px; right: 15px;
+            background: var(--gtr-red);
+            color: white; font-size: 11px; font-weight: bold;
+            padding: 4px 10px; border-radius: 3px;
+        }
+
+        .gen-content { padding: 25px; }
+        .gen-content h3 { font-size: 22px; margin-bottom: 10px; }
+        .gen-content p { color: var(--text-secondary); font-size: 13.5px; line-height: 1.6; margin-bottom: 20px; }
+
+        .mini-specs {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+            border-top: 1px solid var(--border-color); padding-top: 15px;
+        }
+        .mini-specs span { font-size: 12px; color: var(--text-secondary); }
+        .mini-specs strong { color: #fff; font-size: 12px; text-align: right; }
+
+        /* --- DEEP MECHANICALS --- */
+        .tech-showcase {
+            background: radial-gradient(circle at top right, #0e1322, var(--bg-main));
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .engine-flex { display: flex; gap: 60px; align-items: center; }
+        .engine-text { flex: 1; }
+        .engine-media { flex: 1; text-align: center; }
+        .engine-media img { width: 100%; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
+
+        .engine-title-badge {
+            display: inline-block; background: rgba(229, 18, 33, 0.1);
+            border: 1px solid var(--gtr-red); color: var(--gtr-red);
+            padding: 6px 15px; border-radius: 20px; font-weight: bold; font-size: 12px;
+            letter-spacing: 1px; margin-bottom: 20px;
+        }
+
+        .engine-text p { color: var(--text-secondary); font-size: 16px; line-height: 1.8; margin-bottom: 25px; }
+
+        .specs-table-deluxe { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .specs-table-deluxe tr { border-bottom: 1px solid var(--border-color); }
+        .specs-table-deluxe td { padding: 14px 10px; font-size: 14px; }
+        .specs-table-deluxe td:first-child { color: var(--text-secondary); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.5px; }
+        .specs-table-deluxe td:last-child { color: var(--text-primary); text-align: right; font-weight: 700; }
+
+        /* --- PERFORMANCE COUNTER BANNER --- */
+        .stat-banner {
+            background: linear-gradient(135deg, #e51221, #990b14);
+            padding: 60px 0; text-align: center;
+        }
+        .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+        .stat-item h3 { font-size: 3.5rem; font-weight: 900; color: #fff; line-height: 1; }
+        .stat-item p { font-size: 13px; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.8); margin-top: 10px; }
+
+        /* --- HYBRID R36 FUTURE --- */
+        .r36-flex { display: flex; gap: 50px; align-items: center; flex-direction: row-reverse; }
+
+        /* --- GALLERY GRID BLOCK --- */
+        .gallery-mosaic {
+            display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; gap: 15px;
+        }
+        .gallery-cell { border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color); }
+        .gallery-cell img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+        .gallery-cell:hover img { transform: scale(1.06); }
+        .tall-cell { grid-row: span 2; }
+        .wide-cell { grid-column: span 2; }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #030406; padding: 40px 0; border-top: 1px solid var(--border-color);
+            color: #4f5b70; font-size: 12px; text-align: center; letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* --- TAB SWITCHING CAPABILITY --- */
+        .tab-nav { display: flex; gap: 15px; margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px; }
+        .tab-btn { background: transparent; border: none; color: var(--text-secondary); font-size: 16px; font-weight: bold; cursor: pointer; padding: 10px 20px; transition: all 0.3s; text-transform: uppercase; }
+        .tab-btn.active, .tab-btn:hover { color: var(--gtr-red); border-bottom: 2px solid var(--gtr-red); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* Responsive Layouts */
+        @media (max-width: 1024px) {
+            .gen-grid { grid-template-columns: repeat(2, 1fr); }
+            .engine-flex, .r36-flex { flex-direction: column; }
+            .stat-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-mosaic { grid-template-columns: repeat(2, 1fr); }
+            .hero h1 { font-size: 4rem; }
+        }
+        @media (max-width: 650px) {
+            .gen-grid { grid-template-columns: 1fr; }
+            header { padding: 15px 20px; }
+            nav { display: none; }
+            .stat-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">GT<span>R</span> ARCHIVE</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#lineup">Chronology</a>
+            <a href="#engineering">Engineering</a>
+            <a href="#r36">Future R36</a>
+            <a href="#gallery">Gallery</a>
+        </nav>
+    </header>
+
+    <div class="hero" id="home">
+       <video autoplay loop muted playsinline webkit-playsinline preload="auto" class="hero-video">
+    <source src="https://files.catbox.moe/cvwt36.mp4" type="video/mp4">
+</video>
+
+        <div class="hero-content-box">
+            <p>The Heritage of Godzilla</p>
+            <h1>NISSAN GT-R</h1>
+            <button class="btn-core" onclick="document.getElementById('lineup').scrollIntoView();">Enter The Vault</button>
+        </div>
+    </div>
+
+    <div class="stat-banner">
+        <div class="container">
+            <div class="stat-grid">
+                <div class="stat-item">
+                    <h3>2.7s</h3>
+                    <p>0 - 100 KM/H (R35 NISMO)</p>
+                </div>
+                <div class="stat-item">
+                    <h3>600</h3>
+                    <p>BHP FACTORY OUTPUT</p>
+                </div>
+                <div class="stat-item">
+                    <h3>7:08</h3>
+                    <p>NÜRBURGRING LAP TIME</p>
+                </div>
+                <div class="stat-item">
+                    <h3>AWD</h3>
+                    <p>ATTESA E-TS SYSTEM</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="section-padding" id="lineup">
+        <div class="container">
+            <div class="section-header">
+                <h2>The Evolution of a Monster</h2>
+                <p>From track-focused production saloons to multi-stage engineering masterpieces.</p>
+            </div>
+
+            <div class="gen-grid">
+                
+                <a href="r32_detail.html" target="_blank" style="text-decoration: none; color: inherit;">
+                    <div class="gen-card">
+                        <div class="gen-img-box">
+                            <span class="gen-badge">1989 - 1994</span>
+                            <img src="https://images.unsplash.com/photo-1695662363155-bd35d1f2780f?q=80&w=600" alt="Nissan Skyline GT-R R32">
+                        </div>
+                        <div class="gen-content">
+                            <h3>Skyline GT-R R32</h3>
+                            <p>The birth of "Godzilla". Designed to dominate Group A racing, it won every single race it entered in the Japanese Touring Car Championship. Introduced the legendary RB26 motor. <strong style="color: #e51221; display: block; margin-top: 5px;">[ Click to read Full Story → ]</strong></p>
+                            <div class="mini-specs">
+                                <span>Engine:</span><strong>RB26DETT Twin-Turbo I6</strong>
+                                <span>Power:</span><strong>276 HP (Official)</strong>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="r33_detail.html" target="_blank" style="text-decoration: none; color: inherit;">
+                    <div class="gen-card">
+                        <div class="gen-img-box">
+                            <span class="gen-badge">1995 - 1998</span>
+                            <img src="https://images.unsplash.com/photo-1718047461947-f0cb0c9b0be9?q=80&w=600" alt="Skyline R33">
+                        </div>
+                        <div class="gen-content">
+                            <h3>Skyline GT-R R33</h3>
+                            <p>Longer, wider, and aerodynamically highly refined compared to R32. It became the first ever bone-stock production car to lap the punishing Nürburgring Nordschleife in under 8 minutes. <strong style="color: #e51221; display: block; margin-top: 5px;">[ Click to read Full Story → ]</strong></p>
+                            <div class="mini-specs">
+                                <span>Engine:</span><strong>RB26DETT 2.6L V6</strong>
+                                <span>Nürburgring:</span><strong>7:59 Minutes</strong>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="r34_detail.html" target="_blank" style="text-decoration: none; color: inherit;">
+                    <div class="gen-card">
+                        <div class="gen-img-box">
+                            <span class="gen-badge">1999 - 2002</span>
+                            <img src="https://images.unsplash.com/photo-1607603750909-408e19385117?q=80&w=600" alt="Skyline R34">
+                    </div>
+                    <div class="gen-content">
+                        <h3>Skyline GT-R R34</h3>
+                        <p>The cultural icon. Features a stiffened chassis, shorter wheelbase, and an advanced 5.8-inch multi-function dashboard display that showed telemetry like live G-Force and boost metrics. <strong style="color: #e51221; display: block; margin-top: 5px;">[ Click to read Full Story → ]</strong></p>
+                        <div class="mini-specs">
+                            <span>Engine:</span><strong>RB26DETT Race Spec</strong>
+                            <span>Transmission:</span><strong>6-Speed Manual</strong>
+                        </div>
+                    </div>
+                </div>
+                </a>
+
+                <a href="r35_detail.html" target="_blank" style="text-decoration: none; color: inherit;">
+                    <div class="gen-card">
+                        <div class="gen-img-box">
+                            <span class="gen-badge">2007 - 2024</span>
+                            <img src="https://lh3.googleusercontent.com/d/19ChdMxe6CBpB0Eu3sTgbZJfYxD-8GlAl" alt="GTR35 Image">
+                        </div>
+                        <div class="gen-content">
+                            <h3>GT-R R35 Premium</h3>
+                            <p>Dropped the "Skyline" name badge entirely. It transformed into a pure, absolute mid-engine-chassis layout supercar killer utilizing a dual-clutch transaxle located at the rear. <strong style="color: #e51221; display: block; margin-top: 5px;">[ Click to read Full Story → ]</strong></p>
+                            <div class="mini-specs">
+                                <span>Engine:</span><strong>VR38DETT Twin-Turbo V6</strong>
+                                <span>0-100 km/h:</span><strong>3.2 Seconds</strong>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="nismo_detail.html" target="_blank" style="text-decoration: none; color: inherit;">
+                    <div class="gen-card">
+                        <div class="gen-img-box">
+                            <span class="gen-badge">Nismo Edition</span>
+                            <img src="https://images.unsplash.com/photo-1707151010373-c8200f607144?q=80&w=600" alt="GT-R R35 Nismo">
+                        </div>
+                        <div class="gen-content">
+                            <h3>GT-R R35 NISMO</h3>
+                            <p>The ultimate extreme track-focused version. Features upgraded heavy-duty turbochargers straight from Nissan's GT3 racecars, absolute carbon fiber weight reduction, and carbon ceramic rotors. <strong style="color: #e51221; display: block; margin-top: 5px;">[ Click to read Full Story → ]</strong></p>
+                            <div class="mini-specs">
+                                <span>Output:</span><strong>600 Horsepower</strong>
+                                <span>Turbos:</span><strong>GT3-Spec High Flow</strong>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="jdm_era_detail.html" target="_blank" style="text-decoration: none; color: inherit;">
+                    <div class="gen-card">
+                        <div class="gen-img-box">
+                            <span class="gen-badge">Alternative JDM Icon</span>
+                            <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?q=80&w=600" alt="JDM Icon">
+                        </div>
+                        <div class="gen-content">
+                            <h3>The JDM Golden Era</h3>
+                            <p>While cars like the Mitsubishi Eclipse GSX or BMW E36 M3 dominated tuner scenes worldwide, the GT-R operated at a completely higher stratosphere, dominating top-tier international supercar benchmarks. <strong style="color: #e51221; display: block; margin-top: 5px;">[ Click to read Full Story → ]</strong></p>
+                            <div class="mini-specs">
+                                <span>Status:</span><strong>Supercar Killer</strong>
+                                <span>Market Tier:</span><strong>Elite Performance</strong>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding tech-showcase" id="engineering">
+        <div class="container">
+            <div class="section-header">
+                <h2>Giga-Detailed Mechanical Deep Dive</h2>
+                <p>An in-depth look inside the elite internal combustion architecture designed by Nissan.</p>
+            </div>
+
+            <div class="tab-nav">
+                <button class="tab-btn active" onclick="switchEngine(event, 'vr38')">The VR38DETT (R35 V6)</button>
+                <button class="tab-btn" onclick="switchEngine(event, 'rb26')">The RB26DETT (R32-R34 I6)</button>
+            </div>
+
+            <div id="vr38" class="tab-content active">
+                <div class="engine-flex">
+                    <div class="engine-text">
+                        <span class="engine-title-badge">ENGINE ARCHITECTURE: VR38</span>
+                        <h3>3.8-Liter Twin-Turbocharged 60° V6</h3>
+                        <p>The VR38DETT is a masterclass in modern thermal dynamics and metallurgy. Nissan uses a specialized Plasma-Sprayed Bore technique inside the cylinders instead of traditional cast-iron liners to maximize heat dissipation and radically minimize friction.</p>
+                        <table class="specs-table-deluxe">
+                            <tr><td>Displacement / Bore x Stroke</td><td>3,799 cc / 95.5 mm x 88.4 mm</td></tr>
+                            <tr><td>Cylinder Block Material</td><td>Aluminum Alloy with Plasma-Sprayed Bores</td></tr>
+                            <tr><td>Valvetrain Layout</td><td>DOHC with Continuously Variable Valve Timing (CVTCS)</td></tr>
+                            <tr><td>Boost Pressure (Peak)</td><td>14.5 PSI to 17.4 PSI (Nismo)</td></tr>
+                            <tr><td>Assembly standard</td><td>Fully hand-crafted in dust-free cleanrooms by 1 "Takumi"</td></tr>
+                        </table>
+                    </div>
+                    <div class="engine-media">
+                        <img src="3.8-Liter Twin-Turbocharged 60° V.jpeg" alt="VR38DETT Internals">
+                    </div>
+                </div>
+            </div>
+
+            <div id="rb26" class="tab-content">
+                <div class="engine-flex">
+                    <div class="engine-text">
+                        <span class="engine-title-badge" style="border-color: var(--gtr-gold); color: var(--gtr-gold);">LEGACY ARCHITECTURE: RB26</span>
+                        <h3>2.6-Liter Twin-Turbo Inline-6</h3>
+                        <p>The RB26DETT is arguably one of the most indestructible, highly customizable engines ever forged. Utilizing a solid, heavy-duty Cast-Iron Cylinder Block, it can withstand massive cylinder combustion pressures without warping.</p>
+                        <table class="specs-table-deluxe">
+                            <tr><td>Displacement / Block Material</td><td>2,568 cc / Solid Cast Iron Block</td></tr>
+                            <tr><td>Induction Setup</td><td>Parallel Twin Garrett T28 Turbochargers</td></tr>
+                            <tr><td>Throttle Induction</td><td>6 Individual Throttle Bodies (ITB Setup)</td></tr>
+                            <tr><td>Max Tunability Threshold</td><td>Factory block safely handles up to 800+ HP on stock crank</td></tr>
+                        </table>
+                    </div>
+                    <div class="engine-media">
+                        <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=700" alt="RB26DETT Station">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="r36">
+        <div class="container">
+            <div class="r36-flex">
+                <div class="engine-text">
+                    <span class="engine-title-badge">THE UNKNOWN TERRITORY</span>
+                    <h2>GT-R R36: The Hybrid Stealth Jet</h2>
+                    <p>As automotive landscapes pivot toward alternative powertrains, the upcoming R36 generation is set to combine high-capacity solid-state batteries with a heavily advanced e-AWD powertrain architecture.</p>
+                    <table class="specs-table-deluxe">
+                        <tr><td>Expected Powertrain</td><td>V6 Twin-Turbo + Quad-Motor Electric Assist</td></tr>
+                        <tr><td>Target Combined Output</td><td>1,000+ Horsepower Equivalent</td></tr>
+                        <tr><td>Chassis Dynamic Control</td><td>Next-Gen ATTESA E-TS Digital Pro</td></tr>
+                    </table>
+                </div>
+                <div class="engine-media" style="flex: 1.2; position: relative; overflow: hidden; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 20px 40px rgba(0,0,0,0.6);">
+        <video autoplay loop muted playsinline webkit-playsinline preload="auto" class="hero-video">
+    <source src="https://files.catbox.moe/175ozz.mp4" type="video/mp4">
+</video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding tech-showcase" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2>Godzilla Cinematic Archive</h2>
+                <p>High-fidelity structural design elements and track performance captures.</p>
+            </div>
+
+            <div class="gallery-mosaic">
+                <div class="gallery-cell wide-cell">
+                    <img src="https://images.unsplash.com/photo-1611245781440-276c9b4e7235?q=80&w=800" alt="GTR Tail light">
+                </div>
+                <div class="gallery-cell tall-cell">
+                    <img src="https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?q=80&w=600" alt="GTR Front Grill">
+                </div>
+                <div class="gallery-cell">
+                    <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=500" alt="GTR Track mode">
+                </div>
+                <div class="gallery-cell">
+                    <img src="https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?q=80&w=500" alt="JDM Cruise">
+                </div>
+                <div class="gallery-cell wide-cell">
+                    <img src="https://images.unsplash.com/photo-1603386329225-868f9b1ee6c9?q=80&w=800" alt="Race track speed">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 GT-R GLOBAL ARCHIVE PROGRAM. DETAILED TUNER DATABASE CONTEXT SYSTEM.</p>
+    </footer>
+
+    <script>
+        function switchEngine(evt, engineId) {
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(engineId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
